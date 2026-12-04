@@ -1,3 +1,5 @@
+package com.pokemon_backend;
+
 public class Pokemon {
     private int id;
     private String name;
@@ -13,6 +15,16 @@ public class Pokemon {
         this.order = order;
         this.weight = weight;
     }
+
+    public Pokemon(int id, String name, String type, int baseExperience, int order, int weight) {
+        this.id = id;
+        this.name = name;
+        this.type = type;
+        this.baseExperience = baseExperience;
+        this.order = order;
+        this.weight = weight;
+    }
+
     //
     public Pokemon(){}
 
@@ -66,7 +78,7 @@ public class Pokemon {
 
     @Override
     public String toString() {
-        return "Pokemon: " +
+        return "com.pokemon_backend.Pokemon: " +
                 "\nid: "+id+
                 "\nname: "+name+
                 "\ntype: "+type+
