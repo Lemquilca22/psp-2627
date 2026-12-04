@@ -23,8 +23,8 @@ public class Paralelo {
 
         long inicio = System.nanoTime();
         for (int h = 0; h < Tarea.HILOS; h++) {
-            int desde = h * Tarea.POR_HILO + 1;
-            int hasta = desde + Tarea.POR_HILO - 1;
+            int desde = h * Tarea.POR_HILO + 1; // desde 1
+            int hasta = desde + Tarea.POR_HILO - 1; // hasta 100
             trozos[h] = new Trozo(h + 1, desde, hasta);
             hilos[h] = new Thread(trozos[h], "hilo-" + (h + 1));
             hilos[h].start();

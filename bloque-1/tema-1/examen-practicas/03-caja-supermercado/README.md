@@ -1,4 +1,4 @@
-# Ejercicio 3 — "Caja del supermercado": memoria compartida y sincronización
+ Ejercicio 3 — "Caja del supermercado": memoria compartida y sincronización
 
 - *Tipo*: práctica examen (no evaluable)
 - *RA 1*: Desenvolupa aplicacions compostes per diversos processos reconeixent i aplicant principis de programació paral·lela.

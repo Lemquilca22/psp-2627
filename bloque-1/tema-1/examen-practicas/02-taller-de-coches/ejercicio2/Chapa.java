@@ -1,31 +1,12 @@
 package ejercicio2;
 
-public class Chapa implements Runnable {
-    private final String nombre;
-    private final long milisegundos;
+public class Chapa extends Trabajador{
 
-    public Chapa(String nombre, long milisegundos) {
-        this.nombre = nombre;
-        this.milisegundos = milisegundos;
+    public Chapa(String nombre, long milisegundos, int veces) {
+        super(nombre,milisegundos,veces);
     }
-
-    @Override
-    public void run(){
-        try {
-            System.out.println("[" + nombre + "] enchapo un coche cada " + milisegundos + " ms...");
-            this.toPlate();
-            this.toPlate();
-            this.toPlate();
-            this.toPlate();
-            this.toPlate();
-
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            System.out.println("[" + nombre + "] me interrumpieron mientras enchapaba un coche");
-        }
-    }
-    private void toPlate() throws InterruptedException {
-        Thread.sleep(milisegundos);
-        System.out.println("[" + nombre + "] ¡coche enchapado!");
+    protected void work() throws InterruptedException {
+        Thread.sleep(this.milisegundos);
+        System.out.println(this.nombre+": Coche enchapado");
     }
 }

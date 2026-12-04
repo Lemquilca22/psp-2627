@@ -2,21 +2,20 @@ package ejercicio2;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
-        //Tengo que pasarle el runnable y un nombre
-        Thread mecanicoThread = new Thread(new Mecanico("mecánico",8),"mecánico");
-        Thread chapaThread = new Thread(new Chapa("chapa",6),"chapa");
-        Thread pinturaThread = new Thread(new Pintura("pintura",4),"pintura");
+        Thread mecanico = new Thread(new Mecanico("Mecanico",10,100),"Mecanico");
+        Thread chapa = new Thread(new Chapa("Chapa",8,55),"Chapa");
+        Thread pintura = new Thread(new Pintura("Pintura",6,55),"Pintura");
 
-        System.out.println("Abriendo taller");
+        System.out.println("Abriendo taller\n");
 
-        mecanicoThread.start();
-        chapaThread.start();
-        pinturaThread.start();
+        mecanico.start();
+        chapa.start();
+        pintura.start();
 
-        mecanicoThread.join();
-        chapaThread.join();
-        pinturaThread.join();
+        mecanico.join();
+        chapa.join();
+        pintura.join();
 
-        System.out.println("Cerrando taller.");
+        System.out.println("\nCerrando taller");
     }
 }
