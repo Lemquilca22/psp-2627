@@ -5,14 +5,14 @@ public class Pokemon {
     private String name;
     private String type;
     private int baseExperience;
-    private int order;
+    private int sortOrder;
     private int weight;
 
     public Pokemon( String name, String type, int baseExperience, int order, int weight) {
         this.name = name;
         this.type = type;
         this.baseExperience = baseExperience;
-        this.order = order;
+        this.sortOrder = order;
         this.weight = weight;
     }
 
@@ -21,7 +21,7 @@ public class Pokemon {
         this.name = name;
         this.type = type;
         this.baseExperience = baseExperience;
-        this.order = order;
+        this.sortOrder = order;
         this.weight = weight;
     }
 
@@ -60,12 +60,12 @@ public class Pokemon {
         this.baseExperience = baseExperience;
     }
 
-    public int getOrder() {
-        return order;
+    public int getSortOrder() {
+        return sortOrder;
     }
 
-    public void setOrder(int order) {
-        this.order = order;
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
     }
 
     public int getWeight() {
@@ -83,7 +83,7 @@ public class Pokemon {
                 "\nname: "+name+
                 "\ntype: "+type+
                 "\nbaseExperience: "+baseExperience+
-                "\norder: "+order+
+                "\norder: "+ sortOrder +
                 "\nweight: "+weight;
     }
 }

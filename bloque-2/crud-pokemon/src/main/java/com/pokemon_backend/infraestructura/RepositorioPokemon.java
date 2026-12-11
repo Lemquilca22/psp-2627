@@ -24,22 +24,54 @@ public class RepositorioPokemon {
                 name TEXT not null,
                 type TEXT not null,
                 baseExperience INTEGER,
-                order INTEGER,
+                "sortOrder" INTEGER,
                 weight INTEGER
                 
             )
         """);
     }
+    public void insertPokemon (Pokemon pokemon){
+        String sql = "INSERT INTO pokemons (name, type, baseExperience, sortOrder, weight) VALUES (?, ?, ?, ?, ?)";
+        jdbcTemplate.update(
+                sql,
+                pokemon.getName(),
+                pokemon.getType(),
+                pokemon.getBaseExperience(),
+                pokemon.getSortOrder(),
+                pokemon.getWeight()
+        );
+    }
     public List<Pokemon> getAll(){
-        String sql = "SELECT id, name, type, baseExperience, order, weight FROM pokemons";
+        String sql = "SELECT id, name, type, baseExperience, sortOrder, weight FROM pokemons";
         return jdbcTemplate.query(sql, (rs, rowNum) -> new Pokemon(
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getString("type"),
                 rs.getInt("baseExperience"),
-                rs.getInt("order"),
+                rs.getInt("sortOrder"),
                 rs.getInt("weight")
 
         ));
+    }
+    public Pokemon getPokemonById(int id){
+        String sql = "SELECT id, name, type, baseExperience, sortOrder, weight FROM pokemons WHERE id= ?";
+        List<Pokemon> resultados = jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> new Pokemon(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("type"),
+                        rs.getInt("baseExperience"),
+                        rs.getInt("sortOrder"),
+                        rs.getInt("weight")
+                        //rs es una fila de la tabla.
+                        //el getInt o String es decirle que lo convierta a ese tipo de valor para construir el objeto pokemon
+
+                ), id
+        );
+        if(resultados.isEmpty()){
+            return null;
+        }
+        return resultados.get(0);// Aquí devuelvo un objeto de tipo pokemon, si no, no me deja.
     }
 }
