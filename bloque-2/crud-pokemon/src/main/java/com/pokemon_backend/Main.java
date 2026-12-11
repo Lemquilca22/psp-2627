@@ -13,15 +13,27 @@ public class Main {
         DataSource dataSource = config.dataSource();
         JdbcTemplate jdbcTemplate = new JdbcTemplate(dataSource);
         RepositorioPokemon repo = new RepositorioPokemon(jdbcTemplate);
-
         repo.init();
+        PokemonController controller = new PokemonController(repo);
 
-        Pokemon p1 = new Pokemon("Bulbasaur","hoja",0,1,7);
-        repo.insertPokemon(p1);
+        Pokemon p1 = new Pokemon("Charmander", "fuego", 0, 4, 9);
+        Pokemon p2 = new Pokemon("Charmeleon", "fuego", 0, 5, 19);
 
+        controller.crearPokemon(p1);
+        controller.crearPokemon(p2);
 
-        System.out.println("Por id 1: " + repo.getPokemonById(1));
+        System.out.println("Todos: " + controller.obtenerTodos());
+        System.out.println("Buscar 1: " + controller.buscarPorId(1));
 
-        System.out.println("Todos en BD: " + repo.getAll());
+        Pokemon buscado = controller.buscarPorId(1);
+        if (buscado != null) {
+            buscado.setName("Charizard");
+            buscado.setWeight(90);
+            controller.actualizarPokemon(buscado);
+        }
+        System.out.println("Actualizado 1: " + controller.buscarPorId(1));
+
+        controller.eliminarPokemon(2);
+        System.out.println("Todos al final: " + controller.obtenerTodos());
     }
 }

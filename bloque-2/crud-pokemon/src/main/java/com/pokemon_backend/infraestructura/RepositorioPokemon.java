@@ -74,4 +74,22 @@ public class RepositorioPokemon {
         }
         return resultados.get(0);// Aquí devuelvo un objeto de tipo pokemon, si no, no me deja.
     }
+    public void deletePokemon(int id){
+        String sql = "DELETE FROM pokemons WHERE id = ?";
+        jdbcTemplate.update(sql,id);
+    }
+    public void updatePokemon(Pokemon pokemon){
+        String sql = "UPDATE pokemons SET name = ?, type = ?, baseExperience = ?, sortOrder = ?, weight = ? WHERE id = ?";
+        jdbcTemplate.update(
+                sql,
+                pokemon.getName(),
+                pokemon.getType(),
+                pokemon.getBaseExperience(),
+                pokemon.getSortOrder(),
+                pokemon.getWeight(),
+                pokemon.getId()
+
+
+        );
+    }
 }
