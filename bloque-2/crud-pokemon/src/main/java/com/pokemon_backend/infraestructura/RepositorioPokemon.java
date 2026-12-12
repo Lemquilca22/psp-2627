@@ -44,6 +44,9 @@ public class RepositorioPokemon {
     public List<Pokemon> getAll(){
         String sql = "SELECT id, name, type, baseExperience, sortOrder, weight FROM pokemons";
         return jdbcTemplate.query(sql, (rs, rowNum) -> new Pokemon(
+                //rs son filas
+                //Él".getInt o String" convierte la columna de una fila en java
+                //Aquí lo que pasa es que para mostrarlo en Java se debe convertir en un objeto
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getString("type"),
@@ -64,8 +67,6 @@ public class RepositorioPokemon {
                         rs.getInt("baseExperience"),
                         rs.getInt("sortOrder"),
                         rs.getInt("weight")
-                        //rs es una fila de la tabla.
-                        //el getInt o String es decirle que lo convierta a ese tipo de valor para construir el objeto pokemon
 
                 ), id
         );
